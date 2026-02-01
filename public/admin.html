@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { background: #1a1a1a; color: white; font-family: sans-serif; padding: 50px; }
+        .table-container { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #333; }
+        .badge { background: #4caf50; padding: 5px 10px; border-radius: 4px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="table-container">
+        <h2>Interested Students (Chandigarh)</h2>
+        <table>
+            <thead><tr><th>Email</th><th>Date Joined</th><th>Status</th></tr></thead>
+            <tbody id="list"></tbody>
+        </table>
+    </div>
+    <script>
+        async function load() {
+            const res = await fetch('/api/leads');
+            const data = await res.json();
+            document.getElementById('list').innerHTML = data.map(item => `
+                <tr><td>${item.email}</td><td>${new Date(item.date).toLocaleDateString()}</td><td><span class="badge">Awaiting Survey</span></td></tr>
+            `).join('');
+        }
+        load();
+    </script>
+</body>
+</html>

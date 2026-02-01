@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VibeTricity | Find Your Flatmate</title>
+    <style>
+        body { background: linear-gradient(45deg, #0f0c29, #302b63); height: 100vh; display: flex; justify-content: center; align-items: center; font-family: sans-serif; color: white; margin: 0; }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 40px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2); text-align: center; width: 350px; }
+        input { width: 80%; padding: 10px; margin: 20px 0; border-radius: 5px; border: none; }
+        button { background: #ff4b2b; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="glass">
+        <h1>Vibe<span>Tricity</span></h1>
+        <p>Hate your roommate? <br> Find someone who matches your habits.</p>
+        <input type="email" id="email" placeholder="Your College Email">
+        <button onclick="send()">Find My Match</button>
+    </div>
+
+    <script>
+        async function send() {
+            const email = document.getElementById('email').value;
+            const res = await fetch('/join', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ email })
+            });
+            if(res.ok) alert("You're on the list! We'll find your match soon.");
+        }
+    </script>
+</body>
+</html>
